@@ -1,0 +1,176 @@
+# SilenorMachines
+machine-lifetime-seconds: 180
+personal-cooldown-seconds: 1800
+# The server-wide limit is always 1 machine.
+target-distance: 24
+countdown-seconds: 5
+spawn-protection-radius: 48
+disabled-worlds: []
+damage:
+  players: true
+  mobs: true
+  owner: false
+# true = explosions break blocks. Never used inside WorldGuard regions or spawn.
+block-damage: false
+protection:
+  worldguard: true
+gui:
+  title: "SILENOR MACHINES SHOP"
+  confirm-title: "CONFIRM PURCHASE"
+  filler: BLACK_STAINED_GLASS_PANE
+  border: RED_STAINED_GLASS_PANE
+  price: "&7Price: &c{price}"
+  buy: "&8Click to buy"
+  balance: "&7Your balance: &c{balance}"
+  confirm: "&a&lCONFIRM"
+  cancel: "&c&lCANCEL"
+  item-hint: "&8Hold in main hand and type /drop"
+  hologram-owner: "&7Owner: {player}"
+effects:
+  build-particle: CLOUD
+  build-sound: block.anvil.place
+  countdown-particle: FLAME
+  countdown-sound: block.note_block.pling
+messages:
+  prefix: "&4&lSILENOR &8> &7"
+  busy: "&cAnother machine is already deployed! Please wait."
+  cooldown: "&cCooldown: &f{time}"
+  no-money: "&cYou cannot afford that."
+  no-space: "&cFree an inventory slot first."
+  bought: "&aPurchased &f{machine}&a. Hold it and type /drop."
+  no-item: "&cHold a machine item in your main hand."
+  protected: "&cYou cannot deploy here (protected area or disabled world)."
+  no-room: "&cNeeds a clear 3x3 area with solid ground in front of you."
+  deployed: "&c{player} &7deployed &f{machine}&7. Press its button!"
+  economy-error: "&cEconomy unavailable. You were not charged."
+  used: "&cThis machine has already been activated."
+  activated: "&c{player} &7activated &f{machine}&c!"
+  players-only: "&cOnly players can use that."
+  no-permission: "&cNo permission."
+  reloaded: "&aConfiguration reloaded."
+  usage: "&7/machine shop | reload | give <player> <machine> <amount> | cooldown <player>"
+  give-usage: "&cPlayer must be online, amount 1-64. Machines: &7{machines}"
+  given: "&aGave {amount} x {machine} to {player}."
+  unknown-player: "&cUnknown player."
+  cooldown-status: "&f{player}&7: {time}"
+machines:
+  orbital:
+    name: "Orbital Strike"
+    description: "A beam falls from orbit"
+    lore: []
+    icon: NETHER_STAR
+    ambient-sound: block.beacon.ambient
+    impact-sound: entity.generic.explode
+    price: 5000
+    damage: 12
+    radius: 6
+    particle: END_ROD
+    sound: block.beacon.power_select
+  meteor:
+    name: "Meteor Strike"
+    description: "Calls down a burning meteor"
+    lore: []
+    icon: MAGMA_BLOCK
+    ambient-sound: block.fire.ambient
+    impact-sound: entity.dragon_fireball.explode
+    price: 6000
+    damage: 16
+    radius: 8
+    particle: FLAME
+    sound: entity.blaze.shoot
+  tnt_rain:
+    name: "TNT Rain"
+    description: "A storm of falling TNT"
+    lore: []
+    icon: TNT
+    ambient-sound: entity.tnt.primed
+    impact-sound: entity.generic.explode
+    price: 4000
+    damage: 8
+    radius: 4
+    particle: LARGE_SMOKE
+    sound: entity.tnt.primed
+  missile:
+    name: "Missile Strike"
+    description: "Four arcing missiles"
+    lore: []
+    icon: FIREWORK_ROCKET
+    ambient-sound: entity.firework_rocket.launch
+    impact-sound: entity.firework_rocket.large_blast
+    price: 4500
+    damage: 10
+    radius: 5
+    particle: CAMPFIRE_COSY_SMOKE
+    sound: entity.firework_rocket.launch
+  black_hole:
+    name: "Black Hole"
+    description: "Drags everything inward"
+    lore: []
+    icon: ECHO_SHARD
+    ambient-sound: block.portal.ambient
+    impact-sound: entity.warden.sonic_boom
+    price: 8000
+    damage: 3
+    radius: 10
+    particle: REVERSE_PORTAL
+    sound: block.portal.trigger
+  lightning:
+    name: "Lightning Storm"
+    description: "Repeated lightning bolts"
+    lore: []
+    icon: BREEZE_ROD
+    ambient-sound: entity.lightning_bolt.impact
+    impact-sound: entity.generic.explode
+    price: 3500
+    damage: 8
+    radius: 4
+    particle: ELECTRIC_SPARK
+    sound: entity.lightning_bolt.thunder
+  air_strike:
+    name: "Air Strike"
+    description: "Bombers sweep overhead"
+    lore: []
+    icon: PHANTOM_MEMBRANE
+    ambient-sound: entity.phantom.flap
+    impact-sound: entity.generic.explode
+    price: 5500
+    damage: 10
+    radius: 5
+    particle: CLOUD
+    sound: entity.ender_dragon.flap
+  laser:
+    name: "Laser Strike"
+    description: "A sweeping red laser"
+    lore: []
+    icon: REDSTONE
+    ambient-sound: block.beacon.power_select
+    impact-sound: block.fire.extinguish
+    price: 7000
+    damage: 6
+    radius: 3
+    particle: SOUL_FIRE_FLAME
+    sound: block.conduit.activate
+  earthquake:
+    name: "Earthquake"
+    description: "Shakes the ground apart"
+    lore: []
+    icon: POINTED_DRIPSTONE
+    ambient-sound: block.gravel.break
+    impact-sound: block.deepslate.break
+    price: 5000
+    damage: 4
+    radius: 14
+    particle: DUST_PLUME
+    sound: entity.warden.heartbeat
+  nuclear:
+    name: "Nuclear Strike"
+    description: "The final option"
+    lore: []
+    icon: HEART_OF_THE_SEA
+    ambient-sound: block.note_block.bit
+    impact-sound: entity.ender_dragon.death
+    price: 15000
+    damage: 30
+    radius: 18
+    particle: EXPLOSION
+    sound: entity.wither.spawn
