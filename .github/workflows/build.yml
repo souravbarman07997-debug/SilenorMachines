@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download repository
+      - name: Checkout repository
         uses: actions/checkout@v5
 
       - name: Install Java 25
@@ -17,44 +17,70 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-          cache: maven
 
-      - name: Extract and locate Maven project
+      - name: Extract source ZIP
         shell: bash
         run: |
           set -e
+
+          echo "Repository files:"
+          ls -la
+
           ZIP=$(find . -maxdepth 1 -type f -iname '*.zip' | head -n 1)
 
           if [ -z "$ZIP" ]; then
-            echo "ERROR: Source ZIP not found"
+            echo "ERROR: Source ZIP not found!"
             exit 1
           fi
+
+          echo "Found source: $ZIP"
 
           mkdir -p unpacked
           unzip -oq "$ZIP" -d unpacked
 
+          echo "Searching for Maven project..."
+          find unpacked -name pom.xml -type f
+
           POM=$(find unpacked -name pom.xml -type f | head -n 1)
 
           if [ -z "$POM" ]; then
-            echo "ERROR: pom.xml not found in ZIP"
+            echo "ERROR: pom.xml not found!"
             exit 1
           fi
 
-          echo "PROJECT_DIR=$(dirname "$POM")" >> "$GITHUB_ENV"
+          PROJECT_DIR=$(dirname "$POM")
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
+          echo "Maven project found: $PROJECT_DIR"
 
       - name: Build with Maven
+        shell: bash
         run: |
+          set -e
           cd "$PROJECT_DIR"
           mvn -B -ntp clean package
 
       - name: Prepare JAR
+        shell: bash
         run: |
+          set -e
           mkdir -p out
-          find "$PROJECT_DIR/target" -maxdepth 1 -name 'SilenorMachines*.jar' \
-            ! -name '*sources*' ! -name '*javadoc*' \
+
+          find "$PROJECT_DIR/target" \
+            -maxdepth 1 \
+            -type f \
+            -name 'SilenorMachines*.jar' \
+            ! -name '*sources*' \
+            ! -name '*javadoc*' \
             -exec cp {} out/SilenorMachines.jar \;
 
-          test -f out/SilenorMachines.jar
+          if [ ! -f out/SilenorMachines.jar ]; then
+            echo "ERROR: SilenorMachines JAR was not created!"
+            ls -la "$PROJECT_DIR/target"
+            exit 1
+          fi
+
+          echo "JAR successfully prepared!"
 
       - name: Upload compiled JAR
         uses: actions/upload-artifact@v6
